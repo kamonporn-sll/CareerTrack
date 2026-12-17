@@ -105,10 +105,10 @@ CareerTrack tracks these fields:
 ## Screenshots
 
 ### Dashboard
-![CareerTrack Dashboard](docs/screenshots/Screenshot_DashboardPage.png)
+![CareerTrack Dashboard](docs/screenshots/Screenshot_dashboardPage.png)
 
 ### Applications
-![CareerTrack Applications](docs/screenshots/Screenshot_ApplicationPage.png)
+![CareerTrack Applications](docs/screenshots/Screenshot_applicationPage.png)
 
 ### Add Application
 ![CareerTrack Add Application](docs/screenshots/Screenshot_Add_Appplication.png)
