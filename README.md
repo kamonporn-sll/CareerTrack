@@ -111,7 +111,7 @@ CareerTrack tracks these fields:
 ![CareerTrack Applications](docs/screenshots/Screenshot_ApplicationPage.png)
 
 ### Add Application
-![CareerTrack Add Application](docs/screenshots/Screenshot_Add_Application.png)
+![CareerTrack Add Application](docs/screenshots/Screenshot_Add_Appplication.png)
 
 ## Current Scope / Notes
 
