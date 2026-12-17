@@ -1,0 +1,22 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+private/
+
+# Local exports / backups (may contain personal application data)
+*.csv
+*.xlsx
+*.xls
+*.ods
+backup/
+backups/

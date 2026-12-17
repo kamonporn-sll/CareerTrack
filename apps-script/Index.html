@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#172b4d;--blue:#3867d6;--bg:#f5f7fb;--text:#202b3c;--muted:#7b8798;--line:#e8edf4;--white:#fff;--green:#16865b;--amber:#a96b08;--red:#c44444;--shadow:0 8px 28px rgba(26,45,78,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans Thai',sans-serif;font-size:14px}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:28px 18px;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.logo{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}.brand-name{font-size:18px;font-weight:700;letter-spacing:-.5px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.4px;margin-top:2px}
+    .nav-label{font-size:10px;letter-spacing:1.4px;color:#a0aaba;font-weight:700;padding:0 12px;margin:8px 0 12px}.nav-item{width:100%;border:0;background:transparent;text-align:left;display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;color:#667387;margin:4px 0;font-weight:600;cursor:pointer;user-select:none;transition:background .15s,color .15s}.nav-item:hover{background:#f4f6fb;color:var(--blue)}.nav-item.active{background:#edf2ff;color:var(--blue)}.nav-icon{width:19px;text-align:center;font-size:17px}
+    .side-note{margin:48px 8px 0;padding:15px;background:#f6f8fc;border-radius:12px;color:#7d899a;font-size:12px;line-height:1.7}.side-note strong{display:block;color:#3d4a5e;margin-bottom:3px}
+    .main{flex:1;min-width:0;padding:32px 42px 50px;max-width:1600px;margin:0 auto;width:100%}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#96a1b1}.profile{display:flex;align-items:center;gap:10px;color:#687589;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8edfa;color:#385ca8;display:grid;place-items:center;font-weight:700}
+    h1{font-size:29px;letter-spacing:-.8px;margin:7px 0 5px;color:var(--navy)}.subtitle{color:var(--muted);margin:0}.heading-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;gap:15px}
+    .btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 12px #3867d62a}.btn-primary:hover{background:#2f59bd}.btn-light{background:#f1f4f9;color:#536176}.btn-danger{background:#fff0f0;color:var(--red)}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 21px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#7e8a9b;font-size:12px;font-weight:600}.stat-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#eef2ff;color:#476bd0;font-size:15px}.stat-number{font-size:29px;font-weight:700;letter-spacing:-1px;margin-top:14px;color:var(--navy)}.stat-foot{font-size:11px;color:#9aa4b2;margin-top:3px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.panel-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:15px}.panel-title{font-weight:700;color:var(--navy);font-size:15px}.panel-desc{font-size:11px;color:#9aa4b2;margin-top:4px}.tools{display:flex;gap:9px;align-items:center}.search{position:relative}.search input{width:220px;padding:10px 12px 10px 34px;border:1px solid var(--line);border-radius:8px;outline:none}.search span{position:absolute;left:11px;top:9px;color:#9aa4b2}.filter{padding:10px 30px 10px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#59677b;outline:none}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th{text-align:left;padding:13px 22px;color:#99a3b1;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#fcfdff;font-weight:700}td{padding:15px 22px;border-top:1px solid #f0f2f6;vertical-align:middle}tr:hover td{background:#fcfdff}.company{font-weight:700;color:#26364e}.role{font-size:11px;color:#8b97a7;margin-top:4px}.status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}.s-applied{background:#eaf1ff;color:#3c65bf}.s-interview{background:#fff3dc;color:#a36a0b}.s-waiting{background:#f0edfa;color:#7254a5}.s-offer{background:#e5f6ee;color:#16865b}.s-rejected{background:#ffeded;color:#bd4949}.s-default{background:#f0f2f5;color:#697587}.actions{display:flex;gap:6px}.icon-btn{border:0;background:transparent;color:#8995a5;padding:6px;border-radius:6px}.icon-btn:hover{background:#f0f3f8;color:var(--blue)}.empty{padding:48px 20px;text-align:center;color:#929eae}.empty strong{display:block;color:#4c5b70;margin-bottom:5px}
+    .modal-backdrop{position:fixed;inset:0;background:#15243b80;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:16px;width:min(760px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 70px #0e1e3833}.modal-head{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;color:var(--navy);font-size:18px}.close{border:0;background:#f2f4f8;border-radius:8px;width:32px;height:32px;color:#69778b;font-size:19px}.form-grid{padding:22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#59677b}.field input,.field select,.field textarea{width:100%;border:1px solid #e1e6ee;border-radius:8px;padding:10px 11px;outline:none;color:#29374d;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7694e5;box-shadow:0 0 0 3px #3867d615}.field textarea{min-height:70px;resize:vertical}.modal-foot{padding:15px 24px 21px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.toast{position:fixed;right:24px;bottom:24px;background:#1e304b;color:#fff;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:20}.toast.show{display:block}.loading{opacity:.55;pointer-events:none}
+    @media(max-width:950px){.sidebar{width:205px}.main{padding:28px 24px}.stats{grid-template-columns:repeat(2,1fr)}.panel-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{flex:1}.search input{width:100%}}
+    @media(max-width:650px){.sidebar{display:none}.main{padding:22px 15px 35px}.topbar{margin-bottom:25px}.heading-row{align-items:flex-start;flex-direction:column}.heading-row .btn{width:100%;justify-content:center}h1{font-size:25px}.stats{gap:10px}.stat{padding:15px}.stat-number{font-size:25px}.tools{flex-direction:column;align-items:stretch}.filter{width:100%}.form-grid{grid-template-columns:1fr;padding:18px}.field.full{grid-column:auto}.modal-head,.modal-foot{padding-left:18px;padding-right:18px}.profile span{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">C</div><div><div class="brand-name">CareerTrack</div><div class="brand-sub">PERSONAL WORKSPACE</div></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button type="button" class="nav-item active" id="navDashboard" aria-current="page"><span class="nav-icon">▦</span> Dashboard</button>
+    <button type="button" class="nav-item" id="navApplications"><span class="nav-icon">▤</span> Applications</button>
+    <div class="side-note"><strong>Stay on track.</strong>Keep every opportunity organized and never miss a follow-up.</div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div class="eyebrow">JOB APPLICATION MANAGEMENT</div><div class="profile"><div class="avatar">CT</div><span>Personal Workspace</span></div></div>
+    <div class="heading-row"><div><h1 id="pageTitle">Dashboard</h1><p class="subtitle" id="pageSubtitle">ภาพรวมการสมัครงานของคุณ</p></div><button class="btn btn-primary" onclick="openForm()">＋ เพิ่มรายการสมัครงาน</button></div>
+    <section class="stats" id="statsSection">
+      <div class="stat"><div class="stat-top"><span>Applications</span><span class="stat-icon">▤</span></div><div class="stat-number" id="totalCount">—</div><div class="stat-foot">รายการสมัครงานทั้งหมด</div></div>
+      <div class="stat"><div class="stat-top"><span>Interviewing</span><span class="stat-icon">◷</span></div><div class="stat-number" id="interviewCount">—</div><div class="stat-foot">กำลังอยู่ในขั้นตอนสัมภาษณ์</div></div>
+      <div class="stat"><div class="stat-top"><span>Waiting for result</span><span class="stat-icon">◌</span></div><div class="stat-number" id="waitingCount">—</div><div class="stat-foot">รอการตอบกลับ</div></div>
+      <div class="stat"><div class="stat-top"><span>Offers</span><span class="stat-icon">✧</span></div><div class="stat-number" id="offerCount">—</div><div class="stat-foot">ได้รับข้อเสนอ</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><div class="panel-title" id="panelTitle">Recent Applications</div><div class="panel-desc" id="panelDesc">รายการสมัครงานทั้งหมดของคุณ</div></div><div class="tools"><div class="search"><span>⌕</span><input id="searchInput" placeholder="ค้นหาบริษัทหรือตำแหน่ง..." oninput="renderTable()"></div><select class="filter" id="statusFilter" onchange="renderTable()"><option value="">ทุกสถานะ</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Company / Role</th><th>Applied date</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr></thead><tbody id="applicationRows"></tbody></table><div class="empty" id="emptyState" style="display:none"><strong>ยังไม่มีรายการสมัครงาน</strong>กด “เพิ่มรายการสมัครงาน” เพื่อเริ่มต้นบันทึกข้อมูล</div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">เพิ่มรายการสมัครงาน</h2><button class="close" onclick="closeForm()">×</button></div>
+    <form id="applicationForm" onsubmit="submitForm(event)">
+      <div class="form-grid" id="formFields"></div>
+      <div class="modal-foot"><button type="button" class="btn btn-light" onclick="closeForm()">ยกเลิก</button><button class="btn btn-primary" id="saveButton" type="submit">บันทึกข้อมูล</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const HEADERS = [
+  'บริษัท','ประเภทธุรกิจ / บริษัททำเกี่ยวกับอะไร','ตำแหน่งที่สมัคร','เงินเดือนที่ประกาศ','เงินเดือนที่คาดหวัง','สวัสดิการ','สถานที่ทำงาน','รูปแบบการทำงาน','ลิงก์ประกาศงาน','แหล่งที่พบงาน','วันที่สมัคร','สถานะการสมัคร','วันที่ต้องติดตามผล','ผู้ติดต่อ / HR','วันที่สัมภาษณ์','ผลการสมัคร','หมายเหตุ / สิ่งที่ต้องเตรียม'
+];
+const FIELD_TYPES = ['text','text','text','text','text','textarea','text','workMode','url','source','date','status','date','text','date','text','textarea'];
+let appData = [], options = {statuses:[],workModes:[],sources:[]}, editingRow = null;
+
+function switchPage(page){
+  const isDashboard = page === 'dashboard';
+  const dashboardNav = document.getElementById('navDashboard');
+  const applicationsNav = document.getElementById('navApplications');
+  const stats = document.getElementById('statsSection');
+
+  dashboardNav.classList.toggle('active', isDashboard);
+  applicationsNav.classList.toggle('active', !isDashboard);
+  if (isDashboard) {
+    dashboardNav.setAttribute('aria-current', 'page');
+    applicationsNav.removeAttribute('aria-current');
+  } else {
+    applicationsNav.setAttribute('aria-current', 'page');
+    dashboardNav.removeAttribute('aria-current');
+  }
+
+  document.getElementById('pageTitle').textContent = isDashboard ? 'Dashboard' : 'Applications';
+  document.getElementById('pageSubtitle').textContent = isDashboard
+    ? 'ภาพรวมการสมัครงานของคุณ'
+    : 'จัดการและติดตามรายการสมัครงานทั้งหมด';
+  stats.style.display = isDashboard ? 'grid' : 'none';
+  document.getElementById('panelTitle').textContent = isDashboard ? 'Recent Applications' : 'All Applications';
+  document.getElementById('panelDesc').textContent = isDashboard
+    ? 'รายการสมัครงานทั้งหมดของคุณ'
+    : 'รายการสมัครงานทั้งหมดในระบบ';
+}
+function init(){ google.script.run.withSuccessHandler(data=>{appData=data.applications||[];options=data;buildForm();buildFilter();render();}).withFailureHandler(showError).getInitialData(); }
+function buildFilter(){const el=document.getElementById('statusFilter');el.innerHTML='<option value="">ทุกสถานะ</option>'+options.statuses.map(s=>`<option>${esc(s)}</option>`).join('');}
+function buildForm(){
+  const box=document.getElementById('formFields');
+  box.innerHTML=HEADERS.map((label,i)=>{
+    const type=FIELD_TYPES[i], full=(type==='textarea'||i===1||i===8||i===16)?' full':'';
+    let control='';
+    if(type==='textarea') control=`<textarea name="f${i}"></textarea>`;
+    else if(type==='status'||type==='workMode'||type==='source'){
+      const arr=type==='status'?options.statuses:type==='workMode'?options.workModes:options.sources;
+      control=`<select name="f${i}"><option value="">-- เลือก --</option>${arr.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}</select>`;
+    } else control=`<input name="f${i}" type="${type}" ${type==='url'?'placeholder="https://"':''}>`;
+    return `<div class="field${full}"><label>${esc(label)}</label>${control}</div>`;
+  }).join('');
+}
+function render(){renderStats();renderTable();}
+function renderStats(){
+  const statuses=appData.map(a=>a.values[11]);
+  document.getElementById('totalCount').textContent=appData.length;
+  document.getElementById('interviewCount').textContent=statuses.filter(s=>['นัดสัมภาษณ์','สัมภาษณ์แล้ว'].includes(s)).length;
+  document.getElementById('waitingCount').textContent=statuses.filter(s=>s==='รอผล').length;
+  document.getElementById('offerCount').textContent=statuses.filter(s=>s==='ได้รับข้อเสนอ').length;
+}
+function renderTable(){
+  const q=document.getElementById('searchInput').value.toLowerCase(), status=document.getElementById('statusFilter').value;
+  const rows=appData.filter(a=>(!status||a.values[11]===status)&&(!q||(String(a.values[0])+' '+String(a.values[2])).toLowerCase().includes(q)));
+  const body=document.getElementById('applicationRows'), empty=document.getElementById('emptyState');
+  body.innerHTML=rows.map(a=>{
+    const v=a.values, st=v[11]||'ยังไม่ระบุสถานะ';
+    return `<tr><td><div class="company">${esc(v[0]||'ไม่ระบุบริษัท')}</div><div class="role">${esc(v[2]||'ไม่ระบุตำแหน่ง')}</div></td><td>${formatDate(v[10])}</td><td><span class="status ${statusClass(st)}">${esc(st)}</span></td><td>${formatDate(v[12])}</td><td><div class="actions"><button class="icon-btn" title="แก้ไข" onclick="editApplication(${a.rowNumber})">✎</button><button class="icon-btn" title="ลบ" onclick="removeApplication(${a.rowNumber})">⌫</button></div></td></tr>`;
+  }).join('');
+  empty.style.display=rows.length?'none':'block';
+}
+function statusClass(s){if(s==='ได้รับข้อเสนอ')return's-offer';if(s==='ปฏิเสธ'||s==='ถอนใบสมัคร')return's-rejected';if(s==='นัดสัมภาษณ์'||s==='สัมภาษณ์แล้ว'||s==='HR ติดต่อแล้ว')return's-interview';if(s==='รอผล')return's-waiting';if(s==='ส่งใบสมัครแล้ว')return's-applied';return's-default';}
+function formatDate(value){if(!value)return'—';const p=String(value).split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:esc(value);}
+function openForm(){editingRow=null;document.getElementById('applicationForm').reset();document.getElementById('modalTitle').textContent='เพิ่มรายการสมัครงาน';document.getElementById('saveButton').textContent='บันทึกข้อมูล';document.getElementById('modalBackdrop').classList.add('show');}
+function editApplication(rowNumber){const item=appData.find(a=>a.rowNumber===rowNumber);if(!item)return;editingRow=rowNumber;const form=document.getElementById('applicationForm');form.reset();item.values.forEach((v,i)=>{const el=form.elements['f'+i];if(el)el.value=v||'';});document.getElementById('modalTitle').textContent='แก้ไขรายการสมัครงาน';document.getElementById('saveButton').textContent='บันทึกการแก้ไข';document.getElementById('modalBackdrop').classList.add('show');}
+function closeForm(){document.getElementById('modalBackdrop').classList.remove('show');}
+function backdropClose(e){if(e.target.id==='modalBackdrop')closeForm();}
+function submitForm(e){
+  e.preventDefault();const form=document.getElementById('applicationForm'),values=HEADERS.map((_,i)=>form.elements['f'+i].value);
+  if(!values[0].trim()||!values[2].trim()){toast('กรุณากรอกชื่อบริษัทและตำแหน่งงาน');return;}
+  setBusy(true);
+  google.script.run.withSuccessHandler(data=>{appData=data.applications||[];closeForm();render();setBusy(false);toast('บันทึกข้อมูลเรียบร้อยแล้ว');}).withFailureHandler(err=>{setBusy(false);showError(err);}).saveApplication({rowNumber:editingRow,values});
+}
+function removeApplication(rowNumber){
+  const item=appData.find(a=>a.rowNumber===rowNumber);if(!item)return;
+  if(!confirm(`ต้องการลบรายการ ${item.values[0]} — ${item.values[2]} ใช่หรือไม่?`))return;
+  setBusy(true);google.script.run.withSuccessHandler(data=>{appData=data.applications||[];render();setBusy(false);toast('ลบรายการเรียบร้อยแล้ว');}).withFailureHandler(err=>{setBusy(false);showError(err);}).deleteApplication(rowNumber);
+}
+function setBusy(b){document.querySelector('.main').classList.toggle('loading',b);}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800);}
+function showError(err){toast(err&&err.message?err.message:String(err));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('navDashboard').addEventListener('click', function () {
+  switchPage('dashboard');
+});
+document.getElementById('navApplications').addEventListener('click', function () {
+  switchPage('applications');
+});
+
+init();
+</script>
+</body>
+</html>
