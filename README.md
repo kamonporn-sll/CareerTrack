@@ -104,7 +104,14 @@ CareerTrack tracks these fields:
 
 ## Screenshots
 
-Add your own screenshots to `docs/screenshots/` if you want to showcase the UI. Use mock/sample records only; do not publish real company contacts, private notes, or personal application history.
+### Dashboard
+![CareerTrack Dashboard](docs/screenshots/Screenshot_DashboardPage.png)
+
+### Applications
+![CareerTrack Applications](docs/screenshots/Screenshot_ApplicationPage.png)
+
+### Add Application
+![CareerTrack Add Application](docs/screenshots/Screenshot_Add_Application.png)
 
 ## Current Scope / Notes
 
