@@ -6,13 +6,36 @@ A personal job-application tracking web app built with **Google Apps Script** an
 
 ## Features
 
-- Dashboard summary for total applications, interviews, pending results, and offers
-- Application management (Create, Read, Update, Delete)
-- Search by company or job title
-- Filter applications by status
-- Track application dates, follow-up dates, interview dates, work arrangement, salary expectations, and notes
-- Responsive layout for desktop and smaller screens
-- Google Sheets used as the data store; Google Apps Script provides the web app and server-side operations
+### Dashboard
+- Dashboard summary for total applications, interviews, pending results, and offers.
+- Displays the 3 most recently applied jobs.
+- Automatically sorts recent applications by application date.
+
+### Applications Management
+- View all saved job applications in one place.
+- Application management (Create, Read, Update, Delete).
+- Search by company or job title.
+- Filter applications by status.
+- View complete details of each application.
+
+### Application Details
+Track 17 fields for each application, including:
+- Company and business description
+- Job title
+- Posted salary and expected salary
+- Benefits
+- Work location and arrangement
+- Job posting URL and source
+- Application date and status
+- Follow-up date
+- HR / contact person
+- Interview date
+- Application outcome
+- Notes / preparation
+
+### Other
+- Responsive layout for desktop and smaller screens.
+- Google Sheets used as the data store; Google Apps Script provides the web app and server-side operations.
 
 ## Tech Stack
 
@@ -32,7 +55,6 @@ CareerTrack/
 │   └── screenshots/
 ├── .gitignore
 └── README.md
-```
 
 ## Architecture
 
